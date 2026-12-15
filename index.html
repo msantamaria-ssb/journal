@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una invitación para ti 💙</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪼</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#14080b; --mar:#0d1a4a; --medusa:#4aa8ff; --tortuga:#7ed67a;
+  --sol:#ffd36e; --rosa:#ff9ec4; --lila:#b79cff; --texto:#f2f5ff; --suave:#aab4d8;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  font-family:'Nunito',system-ui,sans-serif;color:var(--texto);
+  background:linear-gradient(180deg,#0a0608 0%,#1d0b10 45%,#4a1610 78%,#9a3410 100%) fixed;
+  overflow-x:hidden;min-height:100vh;
+}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.burbujas{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.burbujas i{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle,#fff3b0,#ff8a1f 60%,#ff4a1a00);box-shadow:0 0 10px #ff7a2a;animation:sube linear infinite}
+@keyframes sube{to{transform:translateY(-115vh) translateX(var(--dx))}}
+.estrellas{position:fixed;inset:0;pointer-events:none;z-index:0}
+.estrellas b{position:absolute;top:-10px;width:3px;height:3px;background:#d8c8bf;border-radius:50%;opacity:.5;animation:ceniza linear infinite}
+@keyframes ceniza{to{transform:translate(var(--dx),110vh)}}
+
+main{position:relative;z-index:2;max-width:520px;margin:0 auto;padding:28px 20px 120px;text-align:center}
+
+/* Fondo apocalíptico */
+.sol{position:fixed;left:50%;bottom:60px;width:520px;height:520px;margin-left:-260px;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,#ff6a2acc 0%,#c8321855 35%,transparent 68%);animation:ardor 5s ease-in-out infinite}
+@keyframes ardor{50%{opacity:.7;transform:scale(1.07)}}
+.humo{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 30% at 20% 25%,#5a4a4a33,transparent 70%),radial-gradient(50% 25% at 80% 40%,#3a2a2a44,transparent 70%);
+  animation:deriva 22s ease-in-out infinite alternate}
+@keyframes deriva{to{transform:translateX(40px)}}
+.ruinas{position:fixed;left:0;bottom:0;width:100%;height:190px;z-index:0;pointer-events:none}
+/* Portada: lo más memorable es la pareja medusa + tortuga */
+.pareja{position:relative;height:190px;margin-top:8px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pareja img{position:absolute;filter:drop-shadow(0 0 22px #4aa8ff88)}
+.pareja .m{width:150px;left:50%;top:0;margin-left:-135px;animation:flota 4s ease-in-out infinite}
+.pareja .t{width:150px;left:50%;top:50px;margin-left:-5px;animation:flota 5s ease-in-out -1.5s infinite;filter:drop-shadow(0 0 22px #7ed67a77)}
+.pareja .corazon{position:absolute;left:50%;top:78px;margin-left:-26px;font-size:44px;animation:late 1.3s ease-in-out infinite;z-index:3}
+@keyframes flota{50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes late{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+
+.hola{font-family:'Fredoka';font-weight:500;font-size:1.25rem;margin-top:8px}
+h1{
+  font-family:'Fredoka';font-weight:700;font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.08;margin:10px 0 8px;
+  background:linear-gradient(90deg,var(--sol),var(--rosa),var(--lila),var(--medusa),var(--sol));
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:fluye 8s linear infinite;
+}
+@keyframes fluye{to{background-position:300% 0}}
+.sub{color:#dfe6ff;font-weight:600;min-height:1.6em}
+.sub .cursor{display:inline-block;width:2px;height:1em;background:var(--rosa);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Escudo detrás de la pareja y toques Avengers */
+.pareja::before{content:"★";position:absolute;left:50%;top:-6px;width:210px;height:210px;margin-left:-105px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:90px;color:#ffffff;
+  background:radial-gradient(circle,#2f6bff 0 22%,#f2f5ff 22% 40%,#ff4a5a 40% 62%,#f2f5ff 62% 74%,#ff4a5a 74% 100%);
+  opacity:.16;animation:gira 30s linear infinite;filter:blur(1px)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.alerta{display:inline-block;margin-top:6px;padding:5px 14px;border-radius:999px;font-weight:800;font-size:.8rem;
+  color:#baffd2;background:#1f8a4a33;border:1px solid #3ddc8466;letter-spacing:.02em;animation:parpadea 2.4s ease-in-out infinite}
+@keyframes parpadea{50%{box-shadow:0 0 18px #3ddc8466}}
+.mision{margin-top:22px;border-radius:22px;padding:16px 18px;text-align:left;background:linear-gradient(160deg,#0f2a1f99,#0b1030aa);border:1px solid #3ddc8455}
+.mision h3{font-family:'Fredoka';color:var(--sol);font-size:1.05rem;margin-bottom:8px;text-align:center}
+.mision div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed #ffffff22;font-size:.92rem}
+.mision div:last-child{border:0}
+.mision span{color:var(--suave)}.mision b{text-align:right;color:#e9fff1}
+.reunan{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;
+  font-family:'Fredoka';font-weight:700;font-size:clamp(2rem,10vw,3.4rem);text-align:center;color:var(--sol);
+  background:radial-gradient(circle,#ff6a2a44,#14080bee 70%);text-shadow:0 0 30px #ffd36e}
+.reunan.on{animation:destello 1.5s ease-out}
+@keyframes destello{0%{opacity:0;transform:scale(.6)}25%{opacity:1;transform:scale(1.05)}80%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+
+/* Entrada (ticket) */
+.ticket{
+  position:relative;margin:30px auto 0;border-radius:26px;overflow:hidden;
+  background:linear-gradient(160deg,#ffffff1c,#ffffff0a);border:1px solid #ffffff30;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.ticket::before,.ticket::after{content:"";position:absolute;top:var(--corte);width:30px;height:30px;border-radius:50%;background:var(--noche);z-index:2}
+.ticket::before{left:-15px}.ticket::after{right:-15px}
+.arriba{padding:22px 18px 18px}
+.dia{font-weight:800;color:#e6ebff}
+.hora{font-family:'Fredoka';font-weight:700;font-size:4rem;line-height:1;color:var(--sol);margin:6px 0;text-shadow:0 0 24px #ffd36e55}
+.sala{font-weight:800}
+.asientos{display:inline-flex;gap:8px;margin-top:12px}
+.asientos span{font-family:'Fredoka';background:#ffffff18;border:1px solid #ffffff35;border-radius:12px;padding:4px 14px;font-size:.95rem}
+.asientos span:first-child::before{content:"🪼 ";}
+.asientos span:last-child::before{content:"🐢 ";}
+.corte{border-top:2px dashed #ffffff55;margin:0 22px}
+.abajo{padding:18px 18px 22px}
+.peli{font-family:'Fredoka';font-weight:700;font-size:1.15rem;color:var(--rosa)}
+.lugar{font-weight:800;margin-top:6px}
+.dir{color:var(--suave);font-size:.9rem;margin-top:2px}
+.stick{position:absolute;pointer-events:none;filter:drop-shadow(0 4px 8px #0008)}
+.stick.p{width:64px;right:8px;top:6px;transform:rotate(12deg)}
+.stick.g{width:78px;left:6px;bottom:4px;transform:rotate(-8deg)}
+
+/* Cuenta regresiva */
+.cuenta{margin-top:26px}
+.cuenta p{color:var(--suave);font-weight:600;margin-bottom:10px}
+.reloj{display:flex;justify-content:center;gap:10px}
+.reloj div{background:#ffffff12;border:1px solid #ffffff28;border-radius:16px;padding:10px 0;width:76px}
+.reloj b{display:block;font-family:'Fredoka';font-size:1.8rem;color:var(--medusa)}
+.reloj small{color:var(--suave);font-size:.75rem}
+
+/* Botones */
+.botones{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:130px;position:relative}
+button{font-family:'Fredoka';font-weight:700;cursor:pointer;border:0}
+#si{
+  font-size:1.35rem;color:#1a1340;padding:16px 38px;border-radius:999px;
+  background:linear-gradient(90deg,var(--sol),var(--rosa));
+  box-shadow:0 0 0 5px #ff9ec455,0 10px 30px #ff9ec455;animation:pulso 2.2s ease-in-out infinite;
+  transition:transform .2s;
+}
+#si:hover{transform:scale(1.06)}
+#si:active{transform:scale(.96)}
+@keyframes pulso{50%{box-shadow:0 0 0 12px #ff9ec422,0 10px 36px #ff9ec466}}
+#no{font-size:.95rem;color:var(--suave);background:#ffffff10;border:1px solid #ffffff25;padding:8px 20px;border-radius:999px;transition:left .25s,top .25s}
+#no.huye{position:fixed;z-index:60}
+:focus-visible{outline:3px solid var(--medusa);outline-offset:3px}
+
+/* Pantalla final */
+.final{
+  position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#6a2412,#14080b 72%);
+  opacity:0;pointer-events:none;transition:opacity .8s;
+}
+.final.on{opacity:1;pointer-events:auto}
+.final img{width:min(60vw,240px);animation:flota 4s ease-in-out infinite;filter:drop-shadow(0 0 30px #7ed67a66)}
+.final h2{font-family:'Fredoka';font-size:2rem;background:linear-gradient(90deg,var(--sol),var(--rosa),var(--medusa));-webkit-background-clip:text;background-clip:text;color:transparent}
+.final p{max-width:360px;color:#dfe6ff;line-height:1.5}
+.final .dato{font-family:'Fredoka';color:var(--sol);font-size:1.1rem}
+.final button{margin-top:10px;background:#ffffff18;color:var(--texto);border:1px solid #ffffff40;padding:10px 22px;border-radius:999px}
+
+/* Tortuga caminando al fondo */
+.camina{position:fixed;bottom:6px;left:-90px;width:64px;z-index:1;pointer-events:none;animation:cruza 38s linear infinite;opacity:.9}
+.camina img{width:100%;animation:paso .8s ease-in-out infinite}
+@keyframes cruza{to{left:calc(100vw + 90px)}}
+@keyframes paso{50%{transform:translateY(-4px) rotate(-3deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+  .burbujas,.camina{display:none}
+}
+</style>
+</head>
+<body>
+<div class="humo"></div><div class="sol"></div>
+<div class="estrellas" id="estrellas"></div>
+<div class="burbujas" id="burbujas"></div>
+<svg class="ruinas" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 200V120L60 110L60 70L100 70L100 100L160 90L160 50L200 50L200 120L300 110L300 90L360 90L360 130L460 120L460 60L500 60L500 110L640 120L640 80L700 80L700 130L820 120L820 70L860 70L860 110L980 120L980 90L1040 90L1040 120L1200 110V200Z" fill="#2a0f10"/>
+  <path d="M0 200V140L40 140L40 90L70 90L70 120L110 110L110 60L140 60L140 100L180 100L195 70L230 85L230 150L290 150L290 80L320 80L320 40L350 40L350 110L400 120L400 160L470 160L470 100L500 90L500 130L560 140L560 70L590 70L590 50L620 50L620 120L680 130L680 160L750 150L750 90L790 80L790 110L840 120L840 60L870 60L870 100L920 110L920 150L980 140L980 85L1010 85L1010 120L1060 130L1060 70L1090 70L1090 100L1140 110L1140 150L1200 150V200Z" fill="#090405"/>
+</svg>
+<div class="camina"><img src="assets/tortuga.png" alt=""></div>
+<canvas id="fx"></canvas>
+
+<main>
+  <div class="pareja" id="pareja" title="Toca para mandar corazones">
+    <img class="m" src="assets/medusa.png" alt="Medusa con gorro y palomitas">
+    <img class="t" src="assets/tortuga.png" alt="Tortuga con boleto de cine">
+    <span class="corazon">💙</span>
+  </div>
+
+  <p class="hola">Hola, mi niño bonito 💙</p>
+  <span class="alerta">⚠ Alerta nivel Doomsday: medusa y tortuga se unen</span>
+  <h1>Te invito a ver Avengers: Doomsday</h1>
+  <p class="sub"><span id="tipeo"></span><span class="cursor"></span></p>
+
+  <section class="ticket" id="ticket" aria-label="Entrada">
+    <img class="stick p" src="assets/popcorn.png" alt="">
+    <img class="stick g" src="assets/lentes.png" alt="">
+    <div class="arriba" id="arriba">
+      <div class="dia">Jueves 17 de diciembre</div>
+      <div class="hora">14:30</div>
+      <div class="sala">Sala 5 🍿</div>
+      <div class="asientos"><span>I7</span><span>I8</span></div>
+    </div>
+    <div class="corte"></div>
+    <div class="abajo">
+      <div class="peli">Avengers: Doomsday</div>
+      <div class="lugar">Cinemark Outlet Arauco Arequipa</div>
+      <div class="dir">Av. Lambramani 325, Sector 2</div>
+    </div>
+  </section>
+
+  <section class="mision">
+    <h3>🛡️ Misión especial de los Vengadores</h3>
+    <div><span>Objetivo</span><b>Sobrevivir a Doom junto a ti</b></div>
+    <div><span>Equipo</span><b>Capitán Medusa 🪼 + Escudo Tortuga 🐢</b></div>
+    <div><span>Nivel de amenaza</span><b>Doomsday (con mucho amor)</b></div>
+    <div><span>Suministros</span><b>Palomitas y combo para dos 🍿</b></div>
+    <div><span>Recompensa</span><b>Abrazo y beso al salir 💙</b></div>
+  </section>
+
+  <section class="cuenta" aria-live="polite">
+    <p id="cuentaTxt">Faltan para nuestra cita</p>
+    <div class="reloj">
+      <div><b id="d">0</b><small>días</small></div>
+      <div><b id="h">0</b><small>horas</small></div>
+      <div><b id="m">0</b><small>min</small></div>
+      <div><b id="s">0</b><small>seg</small></div>
+    </div>
+  </section>
+
+  <div class="botones" id="botones">
+    <button id="si">¡Sí, vamos! 🐢</button>
+    <button id="no">No puedo 🥺</button>
+  </div>
+</main>
+
+<div class="reunan" id="reunan">¡Vengadores,<br>reúnanse! 💙</div>
+
+<section class="final" id="final" aria-live="polite">
+  <img src="assets/medusa.png" alt="">
+  <h2>¡Misión aceptada! 💙</h2>
+  <p>Contigo salvaría el multiverso, y si es en el cine con palomitas, mejor. Gracias por ser mi héroe favorito, mi niño bonito.</p>
+  <p class="dato" id="datoFinal"></p>
+  <button id="volver">Ver la invitación otra vez</button>
+</section>
+
+<script>
+/* ====== Edita aquí si algo cambia ====== */
+const FECHA = new Date('2026-12-17T14:30:00-05:00'); // hora de Perú
+const FRASES = [
+  'Amanecer en la Cosecha, con tu novio 🪼',
+  'Palomitas, butacas I7 e I8 y tú a mi lado.',
+  'El Doctor Doom no podrá con nosotros dos.',
+  'Mi héroe favorito eres tú, niño bonito 💙'
+];
+/* ======================================= */
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Fondo: estrellas y burbujas
+for(let i=0;i<45;i++){const s=document.createElement('b');s.style.cssText=`left:${Math.random()*100}%;--dx:${(Math.random()-.3)*120}px;animation-duration:${14+Math.random()*16}s;animation-delay:${-Math.random()*25}s;opacity:${.25+Math.random()*.5}`;$('estrellas').appendChild(s)}
+for(let i=0;i<22;i++){const b=document.createElement('i'),z=3+Math.random()*6;b.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;--dx:${(Math.random()-.5)*80}px;animation-duration:${10+Math.random()*14}s;animation-delay:${-Math.random()*20}s`;$('burbujas').appendChild(b)}
+
+// Ajusta el corte del ticket
+function corte(){ $('ticket').style.setProperty('--corte',($('arriba').offsetHeight+1-15)+'px') }
+addEventListener('load',corte);addEventListener('resize',corte);
+
+// Frases que se escriben solas
+(function tipear(){
+  let f=0,c=0,borrando=false;const el=$('tipeo');
+  if(reduce){el.textContent=FRASES[0];return}
+  (function paso(){
+    const t=FRASES[f];
+    el.textContent=t.slice(0,c);
+    if(!borrando&&c===t.length){borrando=true;return setTimeout(paso,2400)}
+    if(borrando&&c===0){borrando=false;f=(f+1)%FRASES.length}
+    c+=borrando?-1:1;
+    setTimeout(paso,borrando?25:55);
+  })();
+})();
+
+// Cuenta regresiva
+function reloj(){
+  let ms=FECHA-new Date();
+  if(ms<=0){$('cuentaTxt').textContent='¡Es hoy, mi vida! 🎬';['d','h','m','s'].forEach(i=>$(i).textContent='0');return}
+  const s=Math.floor(ms/1000);
+  $('d').textContent=Math.floor(s/86400);
+  $('h').textContent=Math.floor(s%86400/3600);
+  $('m').textContent=Math.floor(s%3600/60);
+  $('s').textContent=s%60;
+}
+reloj();setInterval(reloj,1000);
+
+// Corazones y confeti (canvas)
+const cv=$('fx'),cx=cv.getContext('2d');let parts=[];
+function ajusta(){cv.width=innerWidth;cv.height=innerHeight}ajusta();addEventListener('resize',ajusta);
+const EMO=['💙','🪼','🐢','✨','💗','🍿','🛡️','⚡'];
+function lanza(x,y,n=14,fuerza=7){
+  if(reduce)n=Math.min(n,4);
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=fuerza*(.4+Math.random());
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,e:EMO[Math.random()*EMO.length|0],t:0,vida:70+Math.random()*40,z:16+Math.random()*16})}
+}
+(function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.t<p.vida);
+  for(const p of parts){p.t++;p.x+=p.vx;p.y+=p.vy;p.vy+=.2;p.vx*=.985;
+    cx.globalAlpha=Math.max(0,1-p.t/p.vida);cx.font=p.z+'px serif';cx.fillText(p.e,p.x,p.y)}
+  requestAnimationFrame(loop);
+})();
+addEventListener('pointerdown',e=>{ if(e.target.id!=='no') lanza(e.clientX,e.clientY,8,5) });
+$('pareja').addEventListener('click',e=>lanza(e.clientX,e.clientY,22,8));
+
+// El "No" se escapa
+const no=$('no');
+function huir(){
+  no.classList.add('huye');
+  const w=no.offsetWidth,h=no.offsetHeight;
+  no.style.left=Math.max(8,Math.random()*(innerWidth-w-16))+'px';
+  no.style.top=Math.max(8,Math.random()*(innerHeight-h-16))+'px';
+  const textos=['¿Segur@? 🥺','Hasta Thanos quería ir','Te invito palomitas','Doom no aceptaría un no 😌','Mira que te quiero 💙'];
+  no.textContent=textos[Math.random()*textos.length|0];
+}
+no.addEventListener('pointerenter',huir);
+no.addEventListener('click',huir);
+
+// Respuesta: ¡Sí!
+$('si').addEventListener('click',()=>{
+  const r=$('si').getBoundingClientRect();
+  for(let i=0;i<5;i++)setTimeout(()=>lanza(innerWidth*(.15+Math.random()*.7),innerHeight*(.25+Math.random()*.4),30,10),i*180);
+  lanza(r.left+r.width/2,r.top,40,12);
+  $('datoFinal').textContent='Jueves 17 dic · 14:30 · Sala 5 · Asientos I7 e I8';
+  $('reunan').classList.remove('on');void $('reunan').offsetWidth;$('reunan').classList.add('on');
+  setTimeout(()=>$('final').classList.add('on'),1300);
+});
+$('volver').addEventListener('click',()=>$('final').classList.remove('on'));
+</script>
+</body>
+</html>
